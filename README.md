@@ -1,90 +1,31 @@
-# 🎬 Movie Recommendation System
+# MovieRec
 
-An ML-powered Movie Recommendation System that helps users discover movies based on their preferences and movie similarities through an interactive **Streamlit dashboard**.
+MovieRec is a Streamlit app with two ways to explore movie recommendations:
 
-## ✨ Features
+- **Global TMDB Engine** searches the online TMDB catalog and looks for recommendations from one or more films.
+- **Machine Learning Lab** uses local MovieLens 100K data and precomputed item similarities. Choose this mode to explore the local recommender without relying on live search results.
 
-- 🎥 **Movie Recommendations** — Discover movies based on similarity.
-- 🔎 **Movie Search** — Explore movies from the available dataset.
-- 🎭 **Genre Filtering** — Filter movies by genre.
-- ⭐ **Ratings & Insights** — View movie ratings and relevant information.
-- 🌙 **Interactive UI** — Clean, dark-themed Streamlit dashboard.
-
-## 🛠️ Tech Stack
-
-- **Language:** Python
-- **Frontend:** Streamlit
-- **Data Processing:** Pandas, NumPy
-- **Machine Learning:** Scikit-learn
-- **Similarity Computation:** SciPy / Scikit-learn
-
-## 📂 Project Structure
-
-```text
-Movie-Recommendation-System/
-├── app.py
-├── requirements.txt
-├── README.md
-├── data/
-│   └── movies.csv
-└── models/
-```
-
-*Adjust the structure to match your actual project files.*
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
+## Run locally
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd Movie-Recommendation-System
+git clone https://github.com/Kris-Zar/Movie-Recommendation-App.git
+cd Movie-Recommendation-App
+python -m venv .venv
 ```
 
-### 2. Create a virtual environment
+Activate the environment with `.venv\Scripts\activate` on Windows Command Prompt or `source .venv/bin/activate` on macOS/Linux. Then run:
 
 ```bash
-python -m venv venv
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Activate it on Windows:
+In the app, open the recommendations screen and choose an engine. For a quick check, search for **Inception** in the global engine or choose a benchmark title in the Machine Learning Lab.
 
-```bash
-venv\Scripts\activate
-```
+## Project files
 
-### 3. Install dependencies
+- [app.py](app.py): Streamlit UI, TMDB requests, and recommendation logic.
+- [movie_recommender/](movie_recommender/): movie metadata, similarity and rating matrices, and global mean loaded by the local engine.
+- [assets/](assets/): bundled UI images and posters.
 
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the application
-
-```bash
-streamlit run app.py
-```
-
-The application will open in your browser.
-
-## ⚙️ How It Works
-
-The system processes movie data and uses a recommendation algorithm to identify similar movies or relevant recommendations based on user preferences.
-
-## 🔮 Future Improvements
-
-- Personalized recommendations based on user history
-- Advanced content-based and collaborative filtering
-- Movie posters and detailed movie information
-- Deployment using Streamlit Community Cloud
-- Evaluation using appropriate recommendation metrics
-
-## 👨‍💻 Author- Parth Saxena
-
-Developed as a machine learning project to explore recommendation systems and interactive ML applications.
-
-## 📄 License
-
-This project is available for educational and personal learning purposes. Add a license file if you intend to specify formal reuse permissions.
-# Movie-Recommendation-App
-🎬 **Movie Recommendation System** — An ML-powered application that recommends movies based on user preferences and movie similarities, featuring an interactive Streamlit dashboard for discovering and exploring films.
+Global search needs an internet connection and working TMDB credentials. For your own deployment, provide `TMDB_API_KEY` through Streamlit secrets and keep the secret file out of Git. Remote images or trailers may also need an internet connection. Use only trusted model files: Joblib pickle files can execute code when loaded.
